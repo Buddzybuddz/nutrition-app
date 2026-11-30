@@ -1,0 +1,17 @@
+{
+ "nom": "homme_chaleureux",
+ "genre": "homme",
+ "ton": "chaleureux",
+ "engine": "voxcpm2",
+ "language": "fr",
+ "instructions": "adult man, male voice, deep voice, warm and friendly tone, casual, conversational delivery, natural pace",
+ "speed": 1.0,
+ "age": "adulte",
+ "timbre": "grave",
+ "diction": "conversationnelle",
+ "debit": "naturel",
+ "echantillon": "voix-marque/echantillons/homme_chaleureux.wav",
+ "f0_median": 172,
+ "licence_moteur": "apache-2.0",
+ "choisie_le": "2026-11-02"
+}

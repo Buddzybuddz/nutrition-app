@@ -1,0 +1,32 @@
+{
+ "phrase": "Bonjour, voici en quelques phrases simples ce que ce projet vous apporte au quotidien.",
+ "langue": "fr",
+ "echantillons": {
+  "homme_pose": {
+   "genre": "homme",
+   "ton": "pose",
+   "age": "adulte",
+   "timbre": "grave",
+   "diction": "conversationnelle",
+   "debit": "naturel",
+   "vitesse": 1.0,
+   "instructions": "adult man, male voice, deep voice, calm and reassuring tone, casual, conversational delivery, natural pace",
+   "fichier": "/Users/JeremyBaudouin/Dev/nutrition-app/marketing/voix-marque/echantillons/homme_pose.wav",
+   "f0_median": 137,
+   "genre_coherent": true
+  },
+  "homme_chaleureux": {
+   "genre": "homme",
+   "ton": "chaleureux",
+   "age": "adulte",
+   "timbre": "grave",
+   "diction": "conversationnelle",
+   "debit": "naturel",
+   "vitesse": 1.0,
+   "instructions": "adult man, male voice, deep voice, warm and friendly tone, casual, conversational delivery, natural pace",
+   "fichier": "/Users/JeremyBaudouin/Dev/nutrition-app/marketing/voix-marque/echantillons/homme_chaleureux.wav",
+   "f0_median": 172,
+   "genre_coherent": false
+  }
+ }
+}

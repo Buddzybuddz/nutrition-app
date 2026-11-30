@@ -1,0 +1,188 @@
+{
+  "theme": "clair",
+  "mode": "ecrans",
+  "palette": {
+    "bg": "#F7F8F3",
+    "bg2": "#D8F3DC",
+    "ink": "#1A2E22",
+    "ink2": "#2D6A4F",
+    "accent": "#E07A5F",
+    "accent_dark": "#2D6A4F",
+    "on_accent": "#FFFFFF"
+  },
+  "look": {
+    "glow": "45,106,79",
+    "glow_light": "216,243,220",
+    "field": "45,106,79"
+  },
+  "tones": [
+    [
+      "#2D6A4F",
+      "#2D6A4F"
+    ],
+    [
+      "#E07A5F",
+      "#B9553A"
+    ],
+    [
+      "#2D6A4F",
+      "#2D6A4F"
+    ]
+  ],
+  "app": {
+    "primary": "#2D6A4F",
+    "soft": "#D8F3DC",
+    "on_soft": "#1B4332",
+    "second": "#E07A5F",
+    "nav": [
+      "Accueil",
+      "Suivi",
+      "IA",
+      "Profil"
+    ],
+    "time": "18:30"
+  },
+  "brand": {
+    "logo": "assets/img/logo.png"
+  },
+  "loop": true,
+  "decor": "neutre",
+  "sfx": {
+    "cta": "ping",
+    "ambiance": null
+  },
+  "hook": {
+    "line1": "Tu bouges plus ?",
+    "big": "Ton budget s'ajuste.",
+    "chip": "",
+    "beats": 4
+  },
+  "steps": [
+    {
+      "title": "Profil",
+      "back": false,
+      "nav_active": 3,
+      "label": "Ton profil",
+      "callout": "Âge, poids, taille",
+      "beats": 6,
+      "blocks": [
+        {
+          "type": "kv",
+          "label": "MES INFORMATIONS",
+          "rows": [
+            [
+              "Date de naissance",
+              "03/05/1990"
+            ],
+            [
+              "Sexe biologique",
+              "Femme"
+            ],
+            [
+              "Poids actuel",
+              "68 kg"
+            ],
+            [
+              "Taille",
+              "170 cm"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "BASE : TON MÉTABOLISME DE BASE (BMR)"
+        }
+      ]
+    },
+    {
+      "title": "Activité supplémentaire",
+      "back": false,
+      "nav_active": 0,
+      "label": "Décris ta séance",
+      "callout": "Une phrase",
+      "beats": 6,
+      "blocks": [
+        {
+          "type": "text",
+          "label": "DÉCRIRE MON ACTIVITÉ",
+          "text": "30 minutes de course à pied"
+        },
+        {
+          "type": "button",
+          "text": "Estimer avec l'IA",
+          "press": true
+        }
+      ]
+    },
+    {
+      "title": "Activité supplémentaire",
+      "back": false,
+      "nav_active": 0,
+      "label": "L'IA estime",
+      "callout": "À vérifier",
+      "beats": 6,
+      "blocks": [
+        {
+          "type": "field",
+          "label": "ACTIVITÉ",
+          "text": "Course à pied"
+        },
+        {
+          "type": "field",
+          "label": "DURÉE (MIN)",
+          "text": "30"
+        },
+        {
+          "type": "field",
+          "label": "CALORIES BRÛLÉES",
+          "text": "310"
+        },
+        {
+          "type": "button",
+          "text": "Ajouter l'activité",
+          "press": true
+        }
+      ]
+    },
+    {
+      "title": "Tableau de bord",
+      "back": false,
+      "nav_active": 0,
+      "label": "Ton budget s'ajuste",
+      "callout": "BMR + activité",
+      "beats": 7,
+      "blocks": [
+        {
+          "type": "ring",
+          "label": "AUJOURD'HUI",
+          "value": 1186,
+          "total": 2386,
+          "unit": "kcal restantes",
+          "mode": "remaining",
+          "text": "Ton activité s'ajoute à ton budget"
+        },
+        {
+          "type": "note",
+          "text": "BMR + TON ACTIVITÉ = TDEE"
+        }
+      ]
+    }
+  ],
+  "tease": "Le plus important arrive",
+  "music": {
+    "file": "assets/music/bed.mp3",
+    "bpm": 92,
+    "first_beat": 0.0,
+    "media_start": 0.0,
+    "volume": 0.9
+  },
+  "finale": {
+    "title": [
+      "Ton budget",
+      "s'ajuste."
+    ],
+    "cta": "Essaie 7 jours gratuits",
+    "url": "nutridash.fr",
+    "duration": 3.5
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "theme": "clair",
+  "mode": "ecrans",
+  "palette": {
+    "bg": "#F7F8F3",
+    "bg2": "#D8F3DC",
+    "ink": "#1A2E22",
+    "ink2": "#2D6A4F",
+    "accent": "#E07A5F",
+    "accent_dark": "#2D6A4F",
+    "on_accent": "#FFFFFF"
+  },
+  "look": {
+    "glow": "45,106,79",
+    "glow_light": "216,243,220",
+    "field": "45,106,79"
+  },
+  "tones": [
+    [
+      "#E07A5F",
+      "#B9553A"
+    ],
+    [
+      "#2D6A4F",
+      "#2D6A4F"
+    ],
+    [
+      "#2D6A4F",
+      "#2D6A4F"
+    ]
+  ],
+  "hook": {
+    "line1": "Un jour en saumon.",
+    "big": "Semaine ratée ?",
+    "chip": "",
+    "beats": 4
+  },
+  "app": {
+    "primary": "#2D6A4F",
+    "soft": "#D8F3DC",
+    "on_soft": "#1B4332",
+    "second": "#E07A5F",
+    "nav": [
+      "Accueil",
+      "Suivi",
+      "IA",
+      "Profil"
+    ],
+    "time": "08:30"
+  },
+  "steps": [
+    {
+      "title": "Ma régularité",
+      "back": false,
+      "nav_active": 1,
+      "label": "Un jour trop haut",
+      "callout": "Un seul jour trop haut",
+      "badge": "✕ Avant",
+      "beats": 6,
+      "blocks": [
+        {
+          "type": "image",
+          "src": "assets/img/reg-pastilles.png",
+          "height": 275,
+          "position": "50% 0%"
+        }
+      ]
+    },
+    {
+      "title": "Ma régularité",
+      "back": false,
+      "nav_active": 1,
+      "label": "Regarde plus large",
+      "callout": "Regarde plus large",
+      "badge": "✓ Après",
+      "beats": 6,
+      "blocks": [
+        {
+          "type": "image",
+          "src": "assets/img/reg-carte.png",
+          "height": 440,
+          "position": "50% 0%"
+        }
+      ]
+    },
+    {
+      "title": "Mon suivi",
+      "back": false,
+      "nav_active": 1,
+      "label": "Prends du recul",
+      "callout": "7, 30 ou 90 jours",
+      "beats": 5,
+      "blocks": [
+        {
+          "type": "segment",
+          "label": "",
+          "options": [
+            "7 j",
+            "30 j",
+            "90 j"
+          ],
+          "on": 1
+        },
+        {
+          "type": "note",
+          "text": "Bilan des 7 derniers jours complets, aujourd'hui exclu."
+        }
+      ]
+    },
+    {
+      "title": "Ma régularité",
+      "back": false,
+      "nav_active": 1,
+      "label": "Le cumul compte",
+      "callout": "Le cumul qui compte",
+      "beats": 7,
+      "blocks": [
+        {
+          "type": "note",
+          "text": "Sur 1 semaine, un petit écart se voit peu : c'est le cumul qui compte."
+        },
+        {
+          "type": "link",
+          "text": "▸ Voir le détail"
+        }
+      ]
+    }
+  ],
+  "tease": "Regarde plus large.",
+  "brand": {
+    "logo": "assets/img/logo.png"
+  },
+  "music": {
+    "file": "assets/music/bed.mp3",
+    "bpm": 96,
+    "first_beat": 0.0,
+    "media_start": 0.0,
+    "volume": 0.9
+  },
+  "finale": {
+    "title": [
+      "Essaie",
+      "7 jours gratuits."
+    ],
+    "cta": "Lien en bio",
+    "url": "nutridash.fr",
+    "duration": 3.75
+  },
+  "loop": true,
+  "decor": "neutre",
+  "sfx": {
+    "cta": "ping",
+    "ambiance": null
+  }
+}

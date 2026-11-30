@@ -1,0 +1,122 @@
+{
+  "theme": "sombre",
+  "mode": "construction",
+  "palette": {
+    "bg": "#183b2d",
+    "bg2": "#10201A",
+    "ink": "#F7F8F3",
+    "ink2": "#B9CFC2",
+    "accent": "#E07A5F",
+    "accent_dark": "#B9553A",
+    "on_accent": "#10201A"
+  },
+  "look": {
+    "glow": "45,106,79",
+    "glow_light": "216,243,220",
+    "field": "45,106,79"
+  },
+  "tones": [
+    ["#2D6A4F", "#1B4332"],
+    ["#E07A5F", "#B9553A"],
+    ["#2D6A4F", "#1B4332"]
+  ],
+  "hook": {
+    "line1": "Un écart ?",
+    "big": "Trois touches.",
+    "chip": "",
+    "beats": 4
+  },
+  "app": {
+    "primary": "#2D6A4F",
+    "soft": "#D8F3DC",
+    "on_soft": "#1B4332",
+    "second": "#E07A5F",
+    "nav": ["Accueil", "Suivi", "IA", "Profil"],
+    "time": "20:15"
+  },
+  "screen": {
+    "title": "Saisie Journalière",
+    "back": false,
+    "nav_active": 0
+  },
+  "steps": [
+    {
+      "label": "Choisir Cheat meal",
+      "callout": "Un seul choix",
+      "beats": 6,
+      "blocks": [
+        {
+          "type": "segment",
+          "label": "",
+          "options": ["Repas normal", "Cheat meal", "Cheat + alcool"],
+          "on": 1
+        },
+        {
+          "type": "note",
+          "text": "Pas besoin de compter : un forfait de 1000 kcal et 30 g de protéines est ajouté à votre journée."
+        }
+      ]
+    },
+    {
+      "label": "Préciser (facultatif)",
+      "callout": "Si tu veux",
+      "beats": 5,
+      "blocks": [
+        {
+          "type": "field",
+          "label": "PRÉCISION (FACULTATIF)",
+          "text": "Buffet chez des amis"
+        }
+      ]
+    },
+    {
+      "label": "Ajouter le repas",
+      "callout": "C'est tout",
+      "beats": 6,
+      "blocks": [
+        {
+          "type": "button",
+          "text": "Ajouter le repas",
+          "press": true,
+          "done": "✓ Repas ajouté"
+        }
+      ]
+    },
+    {
+      "label": "Dans ton journal",
+      "callout": "Compté au forfait",
+      "beats": 7,
+      "blocks": [
+        {
+          "type": "listing",
+          "title": "Dîner",
+          "tags": ["Cheat meal"],
+          "text": "forfait ajouté à ta journée"
+        }
+      ]
+    }
+  ],
+  "tease": "Et c'est noté.",
+  "brand": {
+    "logo": "assets/img/logo.png"
+  },
+  "music": {
+    "file": "assets/music/bed.mp3",
+    "bpm": 100,
+    "first_beat": 0.0,
+    "media_start": 0.0,
+    "volume": 0.96
+  },
+  "finale": {
+    "title": ["Essaie", "7 jours gratuits."],
+    "cta": "Lien en bio",
+    "url": "nutridash.fr",
+    "duration": 3.6
+  },
+  "loop": true,
+  "decor": "neutre",
+  "sfx": {
+    "cta": "ping",
+    "ambiance": null
+  }
+}

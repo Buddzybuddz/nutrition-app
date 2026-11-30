@@ -29,6 +29,10 @@ marketing/**/*.mp3
 marketing/**/*.wav
 marketing/**/*.ogg
 
+# Intermédiaires de rendu des Reels
+marketing/**/versions/
+marketing/**/snapshots/
+
 # Accès des captures d'écran (tools/screenshots.mjs)
 .env.captures
 .captures-rapport/

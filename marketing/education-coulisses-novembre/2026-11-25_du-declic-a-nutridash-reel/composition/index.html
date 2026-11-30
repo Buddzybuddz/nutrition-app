@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Reel — bande-annonce</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root { --bg: #10201A; --bg2: #10201A; --ink: #F7F8F3; --ink2: #D8F3DC; --accent: #E07A5F;
+        --accent-dark: #2D6A4F; --on-accent: #F7F8F3; }
+      body { margin: 0; background: var(--bg2); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      .clip { position: absolute; inset: 0; box-sizing: border-box; }
+      .center { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .mk { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.05em; }
+      .mk > span { display: inline-block; }
+      #flash { position: absolute; inset: 0; background: var(--ink); opacity: 0; z-index: 60; pointer-events: none; }
+      #s3 { z-index: 50; }
+      #logo { width: 230px; height: 230px; border-radius: 52px; display: block; box-shadow: 0 0 110px rgba(0,0,0,0.25); object-fit: cover; }
+      #s3-h { margin: 50px 40px 0; text-align: center; font-size: 92px; line-height: 1.08; font-weight: 800; letter-spacing: -2px; color: var(--ink); }
+      #s3-h .g { color: var(--accent); }
+      #cta { margin-top: 54px; position: relative; overflow: hidden; background: var(--accent-dark); color: var(--on-accent); font-size: 62px; font-weight: 800;
+        padding: 0 70px; height: 140px; border-radius: 30px; display: flex; align-items: center; box-shadow: 0 16px 50px rgba(0,0,0,0.35); }
+      #cshine { position: absolute; top: 0; bottom: 0; left: -200px; width: 120px; transform: skewX(-20deg); background: rgba(255,255,255,0.4); display: block; }
+      #url { margin-top: 36px; font-size: 48px; font-weight: 600; color: var(--ink2); }
+
+      .card { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; opacity: 0; overflow: hidden; }
+      #c0 { opacity: 1; }
+      .in { font-weight: 900; text-transform: uppercase; letter-spacing: -3px; line-height: 0.95; transform-origin: 50% 50%; }
+      .sm { display: inline-block; font-weight: 800; text-transform: none; letter-spacing: 2px; }
+      .sub2 { margin-top: 24px; font-size: 70px; font-weight: 800; letter-spacing: 12px; color: var(--accent); }
+      #tm { font-variant-numeric: tabular-nums; letter-spacing: -6px; }
+      .sub3 { position: absolute; left: 0; right: 0; top: 118%; font-size: 56px; letter-spacing: -1px; text-transform: none; font-weight: 800; color: var(--ink2); opacity: 0; line-height: 1.1; }
+      .sweep { position: absolute; top: -20%; bottom: -20%; width: 260px; left: -400px; transform: skewX(-18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.55), rgba(255,255,255,0)); mix-blend-mode: overlay; }
+      .card .in:has(.sweep) { position: relative; }
+      #logo { display: block; width: 230px; height: 230px; border-radius: 52px; margin: 0 auto 50px; box-shadow: 0 0 140px rgba(255,255,255,0.18); object-fit: cover; }
+      .ttl { font-size: 64px; font-weight: 800; letter-spacing: 14px; text-transform: none; }
+      .ttl2 { margin-top: 26px; font-size: 40px; font-weight: 800; letter-spacing: 12px; color: var(--accent); text-transform: none; }
+      #cta { display: inline-block; background: var(--accent-dark); color: var(--on-accent); font-size: 70px; font-weight: 800; letter-spacing: -1px; padding: 0 78px; height: 150px; line-height: 150px; border-radius: 34px; text-transform: none; box-shadow: 0 0 90px rgba(255,255,255,0.15); position: relative; overflow: hidden; }
+      #url { margin-top: 44px; font-size: 52px; font-weight: 600; color: var(--ink2); letter-spacing: 0; text-transform: none; }
+      .shot { display: block; margin: 0 auto; border-radius: 36px; box-shadow: 0 30px 120px rgba(0,0,0,0.55), 0 0 0 3px rgba(216,243,220,0.25); transform-origin: 50% 50%; }
+      .shotcap { margin-top: 56px; font-weight: 800; letter-spacing: -1px; text-transform: none; line-height: 1.1; color: var(--ink2); opacity: 0; }
+      .bar { position: absolute; left: 0; right: 0; background: #000; z-index: 40; }
+      #bt { top: 0; height: 250px; border-bottom: 3px solid rgba(255,255,255,0.35); }
+      #bb { bottom: 0; height: 320px; border-top: 3px solid rgba(255,255,255,0.35); }
+      #grain { position: absolute; inset: -100px; z-index: 35; pointer-events: none; opacity: 0.13; mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+      #leak { position: absolute; inset: 0; z-index: 33; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+        background: radial-gradient(ellipse at 15% 20%, rgba(255,140,60,0.7) 0%, rgba(255,60,120,0.35) 35%, rgba(255,60,120,0) 65%); }
+      #flash { position: absolute; inset: 0; z-index: 38; background: #fff; opacity: 0; pointer-events: none; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="24.9" data-fx-chain='{"version":1,"nodes":[{"type":"truepeak","id":"m1","params":{"ceiling":-3,"lookahead":3,"release":80}}]}'>
+
+      <div class="card" id="c0" style="background:#000000;color:#F7F8F3"><div class="in" style="font-size:230px">DEUX<br />ÉTÉS.</div></div>
+      <div class="card" id="c1" style="background:#E07A5F;color:#10201A"><div class="in" style="font-size:260px">+10 KG</div></div>
+      <div class="card" id="c2" style="background:#2D6A4F;color:#F7F8F3"><div class="in" style="font-size:150px">LÀ, J'AI<br />DIT STOP.</div></div>
+      <div class="card" id="c3" style="background:#000000;color:#F7F8F3"><div class="in" style="font-size:110px"></div></div>
+      <div class="card" id="c4" style="background:#10201A;color:#F7F8F3"><div class="in" style="font-size:64px"><img class="shot" id="shot4" src="assets/img/excel.png" alt="" style="width:900px" /><div class="shotcap" id="cap4" style="font-size:64px">Un fichier Excel.</div></div></div>
+      <div class="card" id="c5" style="background:#E07A5F;color:#10201A"><div class="in" style="font-size:118px">LES FORMULES.<br />CHAQUE REPAS<br />PESÉ.</div></div>
+      <div class="card" id="c6" style="background:#000000;color:#F7F8F3"><div class="in" style="font-size:118px">ET SI UNE<br />PHRASE<br />SUFFISAIT ?</div></div>
+      <div class="card" id="c7" style="background:#10201A;color:#F7F8F3"><div class="in" style="font-size:72px"><img class="shot" id="shot7" src="assets/img/phrase.png" alt="" style="width:900px" /><div class="shotcap" id="cap7" style="font-size:72px">1 phrase.</div></div></div>
+      <div class="card" id="c8" style="background:#10201A;color:#F7F8F3"><div class="in" style="font-size:46px"><img class="shot" id="shot8" src="assets/img/recap.png" alt="" style="width:820px" /><div class="shotcap" id="cap8" style="font-size:46px">Calories et protéines, aliment par aliment.</div></div></div>
+      <div class="card" id="c9" style="background:#10201A;color:#F7F8F3"><div class="in" style="font-size:84px"><img id="logo" src="assets/img/logo.png" alt="" /><div class="ttl" style="letter-spacing:10px;font-size:84px">NUTRIDASH</div><div class="ttl2"></div></div></div>
+      <div class="card" id="c10" style="background:radial-gradient(ellipse at 50% 40%, var(--accent-dark) 0%, var(--bg2) 70%, #000 100%);color:#F7F8F3"><div class="in" style="font-size:62px"><div id="cta">Essaie 7 jours gratuits<i id="cshine"></i></div><div id="url">nutridash.fr</div></div></div>
+      <div class="card" id="cL" style="background:#000000;color:#F7F8F3"><div class="in" style="font-size:230px">DEUX<br />ÉTÉS.</div></div>
+      <div id="leak"></div>
+      <div id="grain"></div>
+      <div class="bar" id="bt"></div><div class="bar" id="bb"></div>
+      <div id="flash"></div>
+      <audio id="music" src="assets/music/bed.mp3" data-start="0.0" data-media-start="0.0" data-duration="24.9" data-track-index="0" data-volume="0.8" data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":1},{"t":24.0,"v":1},{"t":24.9,"v":0}]}]}'></audio>
+      <audio id="sfx1" src="assets/sfx/click_002.ogg" data-start="0.00" data-duration="0.01" data-track-index="1" data-volume="0.7"></audio>
+      <audio id="sfx2" src="assets/sfx/click_002.ogg" data-start="0.60" data-duration="0.01" data-track-index="2" data-volume="0.7"></audio>
+      <audio id="sfx3" src="assets/sfx/click_002.ogg" data-start="1.20" data-duration="0.01" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx4" src="assets/sfx/click_002.ogg" data-start="1.80" data-duration="0.01" data-track-index="4" data-volume="0.7"></audio>
+      <audio id="sfx5" src="assets/sfx/boom.wav" data-start="0.00" data-duration="0.9" data-track-index="5" data-volume="0.9"></audio>
+      <audio id="sfx6" src="assets/sfx/braam.wav" data-start="0.00" data-duration="2.5" data-track-index="6" data-volume="0.8"></audio>
+      <audio id="sfx7" src="assets/sfx/hit.wav" data-start="0.00" data-duration="0.4" data-track-index="7" data-volume="0.7"></audio>
+      <audio id="sfx8" src="assets/sfx/hit.wav" data-start="2.40" data-duration="0.4" data-track-index="8" data-volume="0.6"></audio>
+      <audio id="sfx9" src="assets/sfx/hit.wav" data-start="4.20" data-duration="0.4" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx10" src="assets/sfx/boom.wav" data-start="7.20" data-duration="0.9" data-track-index="10" data-volume="0.9"></audio>
+      <audio id="sfx11" src="assets/sfx/hit.wav" data-start="8.40" data-duration="0.4" data-track-index="11" data-volume="0.6"></audio>
+      <audio id="sfx12" src="assets/sfx/hit.wav" data-start="13.20" data-duration="0.4" data-track-index="12" data-volume="0.6"></audio>
+      <audio id="sfx13" src="assets/sfx/riser_long.wav" data-start="14.60" data-duration="1.6" data-track-index="13" data-volume="0.7"></audio>
+      <audio id="sfx14" src="assets/sfx/boom.wav" data-start="17.40" data-duration="0.9" data-track-index="14" data-volume="0.9"></audio>
+      <audio id="sfx15" src="assets/sfx/hit.wav" data-start="18.60" data-duration="0.4" data-track-index="15" data-volume="0.6"></audio>
+      <audio id="sfx16" src="assets/sfx/bong_001.ogg" data-start="20.40" data-duration="0.12" data-track-index="16" data-volume="0.8"></audio>
+      <audio id="sfx17" src="assets/sfx/bong_001.ogg" data-start="22.30" data-duration="0.12" data-track-index="17" data-volume="0.6"></audio>
+    </div>
+    <script>
+var tl = gsap.timeline({ paused: true });
+tl.set("#c0", {"opacity": 0}, 2.4);
+tl.fromTo("#c0 .in", {"scale": 1.16}, {"scale": 1, "duration": 0.14, "ease": "expo.out", "immediateRender": false}, 0.0);
+tl.fromTo("#c0 .in", {"scale": 1}, {"scale": 1.108, "duration": 2.26, "ease": "none", "immediateRender": false}, 0.14);
+tl.fromTo("#flash", {"opacity": 0.55}, {"opacity": 0, "duration": 0.18, "ease": "power2.out", "immediateRender": false}, 0.0);
+tl.fromTo("#leak", {"opacity": 0.8}, {"opacity": 0, "duration": 0.7, "ease": "power1.out", "immediateRender": false}, 0.0);
+tl.set("#c1", {"opacity": 1}, 2.4);
+tl.set("#c1", {"opacity": 0}, 4.2);
+tl.fromTo("#c1 .in", {"scale": 1.16}, {"scale": 1, "duration": 0.14, "ease": "expo.out", "immediateRender": false}, 2.4);
+tl.fromTo("#c1 .in", {"scale": 1}, {"scale": 1.081, "duration": 1.66, "ease": "none", "immediateRender": false}, 2.54);
+tl.fromTo("#c1 .in", {"textShadow": "7px 0 rgba(255,45,85,0.9), -7px 0 rgba(34,211,238,0.9)"}, {"textShadow": "0px 0 rgba(0,0,0,0), 0px 0 rgba(0,0,0,0)", "duration": 0.16, "ease": "none", "immediateRender": false}, 2.4);
+tl.set("#c2", {"opacity": 1}, 4.2);
+tl.set("#c2", {"opacity": 0}, 7.2);
+tl.fromTo("#c2 .in", {"scale": 1.16}, {"scale": 1, "duration": 0.14, "ease": "expo.out", "immediateRender": false}, 4.2);
+tl.fromTo("#c2 .in", {"scale": 1}, {"scale": 1.1125, "duration": 2.86, "ease": "none", "immediateRender": false}, 4.34);
+tl.fromTo("#c2 .in", {"textShadow": "7px 0 rgba(255,45,85,0.9), -7px 0 rgba(34,211,238,0.9)"}, {"textShadow": "0px 0 rgba(0,0,0,0), 0px 0 rgba(0,0,0,0)", "duration": 0.16, "ease": "none", "immediateRender": false}, 4.2);
+tl.set("#c3", {"opacity": 1}, 7.2);
+tl.set("#c3", {"opacity": 0}, 8.4);
+tl.fromTo("#c3 .in", {"scale": 1.16}, {"scale": 1, "duration": 0.14, "ease": "expo.out", "immediateRender": false}, 7.2);
+tl.fromTo("#c3 .in", {"scale": 1}, {"scale": 1.054, "duration": 1.06, "ease": "none", "immediateRender": false}, 7.34);
+tl.fromTo("#c3 .in", {"textShadow": "7px 0 rgba(255,45,85,0.9), -7px 0 rgba(34,211,238,0.9)"}, {"textShadow": "0px 0 rgba(0,0,0,0), 0px 0 rgba(0,0,0,0)", "duration": 0.16, "ease": "none", "immediateRender": false}, 7.2);
+tl.fromTo("#flash", {"opacity": 0.45}, {"opacity": 0, "duration": 0.18, "ease": "power2.out", "immediateRender": false}, 7.2);
+tl.fromTo("#leak", {"opacity": 0.8}, {"opacity": 0, "duration": 0.7, "ease": "power1.out", "immediateRender": false}, 7.2);
+tl.set("#c4", {"opacity": 1}, 8.4);
+tl.set("#c4", {"opacity": 0}, 13.2);
+tl.fromTo("#c4 .in", {"scale": 1.16}, {"scale": 1, "duration": 0.14, "ease": "expo.out", "immediateRender": false}, 8.4);
+tl.fromTo("#c4 .in", {"scale": 1}, {"scale": 1.1125, "duration": 4.66, "ease": "none", "immediateRender": false}, 8.54);
+tl.fromTo("#shot4", {"scale": 0.94, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.35, "ease": "expo.out", "immediateRender": false}, 8.45);
+tl.fromTo("#shot4", {"scale": 1}, {"scale": 1.07, "duration": 4.35, "ease": "none", "immediateRender": false}, 8.8);
+tl.fromTo("#cap4", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0, "duration": 0.4, "ease": "expo.out", "immediateRender": false}, 9.8);
+tl.set("#c5", {"opacity": 1}, 13.2);
+tl.set("#c5", {"opacity": 0}, 16.2);
+tl.fromTo("#c5 .in", {"scale": 1.16}, {"scale": 1, "duration": 0.14, "ease": "expo.out", "immediateRender": false}, 13.2);
+tl.fromTo("#c5 .in", {"scale": 1}, {"scale": 1.1125, "duration": 2.86, "ease": "none", "immediateRender": false}, 13.34);
+tl.fromTo("#c5 .in", {"textShadow": "7px 0 rgba(255,45,85,0.9), -7px 0 rgba(34,211,238,0.9)"}, {"textShadow": "0px 0 rgba(0,0,0,0), 0px 0 rgba(0,0,0,0)", "duration": 0.16, "ease": "none", "immediateRender": false}, 13.2);
+tl.set("#c6", {"opacity": 1}, 16.2);
+tl.set("#c6", {"opacity": 0}, 17.4);
+tl.fromTo("#c6 .in", {"scale": 1.16}, {"scale": 1, "duration": 0.14, "ease": "expo.out", "immediateRender": false}, 16.2);
+tl.fromTo("#c6 .in", {"scale": 1}, {"scale": 1.054, "duration": 1.06, "ease": "none", "immediateRender": false}, 16.34);
+tl.fromTo("#c6 .in", {"textShadow": "7px 0 rgba(255,45,85,0.9), -7px 0 rgba(34,211,238,0.9)"}, {"textShadow": "0px 0 rgba(0,0,0,0), 0px 0 rgba(0,0,0,0)", "duration": 0.16, "ease": "none", "immediateRender": false}, 16.2);
+tl.set("#c7", {"opacity": 1}, 17.4);
+tl.set("#c7", {"opacity": 0}, 18.6);
+tl.fromTo("#c7 .in", {"scale": 1.16}, {"scale": 1, "duration": 0.14, "ease": "expo.out", "immediateRender": false}, 17.4);
+tl.fromTo("#c7 .in", {"scale": 1}, {"scale": 1.054, "duration": 1.06, "ease": "none", "immediateRender": false}, 17.54);
+tl.fromTo("#flash", {"opacity": 0.45}, {"opacity": 0, "duration": 0.18, "ease": "power2.out", "immediateRender": false}, 17.4);
+tl.fromTo("#leak", {"opacity": 0.8}, {"opacity": 0, "duration": 0.7, "ease": "power1.out", "immediateRender": false}, 17.4);
+tl.fromTo("#shot7", {"scale": 0.94, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.35, "ease": "expo.out", "immediateRender": false}, 17.45);
+tl.fromTo("#shot7", {"scale": 1}, {"scale": 1.07, "duration": 0.75, "ease": "none", "immediateRender": false}, 17.8);
+tl.fromTo("#cap7", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0, "duration": 0.4, "ease": "expo.out", "immediateRender": false}, 17.6);
+tl.set("#c8", {"opacity": 1}, 18.6);
+tl.set("#c8", {"opacity": 0}, 20.4);
+tl.fromTo("#c8 .in", {"scale": 1.16}, {"scale": 1, "duration": 0.14, "ease": "expo.out", "immediateRender": false}, 18.6);
+tl.fromTo("#c8 .in", {"scale": 1}, {"scale": 1.081, "duration": 1.66, "ease": "none", "immediateRender": false}, 18.74);
+tl.fromTo("#shot8", {"scale": 0.94, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.35, "ease": "expo.out", "immediateRender": false}, 18.65);
+tl.fromTo("#shot8", {"scale": 1}, {"scale": 1.07, "duration": 1.35, "ease": "none", "immediateRender": false}, 19.0);
+tl.fromTo("#cap8", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0, "duration": 0.4, "ease": "expo.out", "immediateRender": false}, 18.9);
+tl.set("#c9", {"opacity": 1}, 20.4);
+tl.set("#c9", {"opacity": 0}, 22.2);
+tl.fromTo("#c9 .in", {"scale": 1.16}, {"scale": 1, "duration": 0.14, "ease": "expo.out", "immediateRender": false}, 20.4);
+tl.fromTo("#c9 .in", {"scale": 1}, {"scale": 1.081, "duration": 1.66, "ease": "none", "immediateRender": false}, 20.54);
+tl.fromTo("#logo", {"opacity": 0, "scale": 0.8}, {"opacity": 1, "scale": 1, "duration": 0.5, "ease": "expo.out", "immediateRender": false}, 20.4);
+tl.fromTo("#c9 .ttl, #c9 .ttl2", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0, "duration": 0.4, "stagger": 0.15, "ease": "power2.out", "immediateRender": false}, 20.7);
+tl.set("#c10", {"opacity": 1}, 22.2);
+tl.set("#c10", {"opacity": 0}, 24.0);
+tl.fromTo("#c10 .in", {"scale": 1.16}, {"scale": 1, "duration": 0.14, "ease": "expo.out", "immediateRender": false}, 22.2);
+tl.fromTo("#c10 .in", {"scale": 1}, {"scale": 1.081, "duration": 1.66, "ease": "none", "immediateRender": false}, 22.34);
+tl.fromTo("#cta", {"opacity": 0, "scale": 0.9}, {"opacity": 1, "scale": 1, "duration": 0.35, "ease": "back.out(2)", "immediateRender": false}, 22.3);
+tl.fromTo("#cshine", {"x": 0}, {"x": 900, "duration": 0.6, "ease": "power2.inOut", "immediateRender": false}, 22.7);
+tl.fromTo("#url", {"opacity": 0}, {"opacity": 1, "duration": 0.3, "immediateRender": false}, 22.6);
+tl.to("#c10", {"opacity": 0, "duration": 0.25}, 23.75);
+tl.set("#cL", {"opacity": 1}, 24.3);
+for (var g = 0; g < 24.9 * 12; g++) { tl.set("#grain", { x: -((g * 53) % 90), y: -((g * 71) % 90) }, g / 12); }
+window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

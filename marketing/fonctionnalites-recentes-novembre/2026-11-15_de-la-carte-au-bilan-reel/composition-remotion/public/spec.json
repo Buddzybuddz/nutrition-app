@@ -1,0 +1,156 @@
+{
+  "theme": "sombre",
+  "mode": "construction",
+  "palette": {
+    "bg": "#1B4332",
+    "bg2": "#0B1A14",
+    "ink": "#F7F8F3",
+    "ink2": "#B9CFC2",
+    "accent": "#E07A5F",
+    "accent_dark": "#B9553A",
+    "on_accent": "#10201A"
+  },
+  "look": {
+    "glow": "45,106,79",
+    "glow_light": "216,243,220",
+    "field": "45,106,79"
+  },
+  "tones": [
+    [
+      "#E07A5F",
+      "#B9553A"
+    ],
+    [
+      "#2D6A4F",
+      "#1B4332"
+    ],
+    [
+      "#E07A5F",
+      "#B9553A"
+    ]
+  ],
+  "hook": {
+    "line1": "La carte est là ?",
+    "big": "Copie le plat.",
+    "chip": "",
+    "beats": 4
+  },
+  "app": {
+    "primary": "#2D6A4F",
+    "soft": "#D8F3DC",
+    "on_soft": "#1B4332",
+    "second": "#E07A5F",
+    "nav": [
+      "Accueil",
+      "Suivi",
+      "IA",
+      "Profil"
+    ],
+    "time": "19:45"
+  },
+  "screen": {
+    "title": "Saisie Journalière",
+    "back": false,
+    "nav_active": 0
+  },
+  "steps": [
+    {
+      "label": "Colle l'intitulé",
+      "callout": "Sans quantités",
+      "beats": 6,
+      "blocks": [
+        {
+          "type": "text",
+          "label": "DÉCRIRE MON REPAS",
+          "text": "Tartare de bœuf au couteau assaisonné maison, câpres, cornichons, pétales de parmesan, frites ou caponata et salade"
+        }
+      ]
+    },
+    {
+      "label": "Coche Resto",
+      "callout": "Portions restaurant",
+      "beats": 6,
+      "blocks": [
+        {
+          "type": "toggle",
+          "label": "",
+          "title": "Repas au restaurant",
+          "text": "collez l'intitulé du plat, sans quantités",
+          "flip": true
+        }
+      ]
+    },
+    {
+      "label": "Estime avec l'IA",
+      "callout": "L'IA estime",
+      "beats": 7,
+      "blocks": [
+        {
+          "type": "button",
+          "text": "Estimer avec l'IA",
+          "press": true
+        },
+        {
+          "type": "note",
+          "text": "Estimation terminée (confiance moyenne). Vérifiez et ajustez si besoin."
+        }
+      ]
+    },
+    {
+      "label": "Ajoute",
+      "callout": "Dans ton journal",
+      "beats": 8,
+      "blocks": [
+        {
+          "type": "kv",
+          "label": "RÉCAPITULATIF · EXEMPLE",
+          "rows": [
+            [
+              "tartare de bœuf · 160 g",
+              "232 kcal"
+            ],
+            [
+              "frites · 200 g",
+              "500 kcal"
+            ],
+            [
+              "salade verte · 50 g",
+              "8 kcal"
+            ],
+            [
+              "câpres et cornichons · 20 g",
+              "4 kcal"
+            ]
+          ]
+        }
+      ],
+      "scroll": 330
+    }
+  ],
+  "tease": "Et c'est ajouté.",
+  "brand": {
+    "logo": "assets/img/logo.png"
+  },
+  "music": {
+    "file": "assets/music/bed.mp3",
+    "bpm": 112,
+    "first_beat": 0.0,
+    "media_start": 0.0,
+    "volume": 0.9
+  },
+  "finale": {
+    "title": [
+      "Essaie",
+      "7 jours gratuits."
+    ],
+    "cta": "Lien en bio",
+    "url": "nutridash.fr",
+    "duration": 3.6
+  },
+  "loop": true,
+  "decor": "neutre",
+  "sfx": {
+    "cta": "ping",
+    "ambiance": null
+  }
+}

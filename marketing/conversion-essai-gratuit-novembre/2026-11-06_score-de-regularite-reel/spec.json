@@ -1,0 +1,168 @@
+{
+  "theme": "sombre",
+  "mode": "construction",
+  "palette": {
+    "bg": "#183b2d",
+    "bg2": "#10201A",
+    "ink": "#F7F8F3",
+    "ink2": "#B9CFC2",
+    "accent": "#E07A5F",
+    "accent_dark": "#B9553A",
+    "on_accent": "#10201A"
+  },
+  "look": {
+    "glow": "45,106,79",
+    "glow_light": "216,243,220",
+    "field": "45,106,79"
+  },
+  "tones": [
+    [
+      "#2D6A4F",
+      "#1B4332"
+    ],
+    [
+      "#E07A5F",
+      "#B9553A"
+    ],
+    [
+      "#2D6A4F",
+      "#1B4332"
+    ]
+  ],
+  "hook": {
+    "line1": "Ça marche ?",
+    "big": "Regarde ta régularité.",
+    "chip": "",
+    "beats": 4
+  },
+  "app": {
+    "primary": "#2D6A4F",
+    "soft": "#D8F3DC",
+    "on_soft": "#1B4332",
+    "second": "#E07A5F",
+    "nav": [
+      "Accueil",
+      "Suivi",
+      "IA",
+      "Profil"
+    ],
+    "time": "12:30"
+  },
+  "screen": {
+    "title": "Suivi",
+    "back": false,
+    "nav_active": 1
+  },
+  "steps": [
+    {
+      "label": "Ouvrir Suivi",
+      "callout": "Onglet Suivi",
+      "beats": 5,
+      "blocks": [
+        {
+          "type": "stat",
+          "label": "MA RÉGULARITÉ · EXEMPLE",
+          "value": "71 %",
+          "text": "5 jours sur 7 dans l'objectif"
+        }
+      ]
+    },
+    {
+      "label": "Lire les pastilles",
+      "callout": "Vert : dans l'objectif",
+      "beats": 5,
+      "blocks": [
+        {
+          "type": "tags",
+          "items": [
+            {
+              "t": "S",
+              "c": "v",
+              "tap": true
+            },
+            {
+              "t": "D",
+              "c": "v",
+              "tap": true
+            },
+            {
+              "t": "L",
+              "c": "s"
+            },
+            {
+              "t": "M",
+              "c": "v",
+              "tap": true
+            },
+            {
+              "t": "M",
+              "c": "s"
+            },
+            {
+              "t": "J",
+              "c": "v",
+              "tap": true
+            },
+            {
+              "t": "V",
+              "c": "v",
+              "tap": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Cheat meals",
+      "callout": "Comptés au forfait",
+      "beats": 6,
+      "blocks": [
+        {
+          "type": "note",
+          "text": "2 cheat meals dont 1 avec alcool sur les 7 derniers jours (aujourd'hui inclus), comptés au forfait."
+        }
+      ]
+    },
+    {
+      "label": "Voir le détail",
+      "callout": "Le cumul compte",
+      "beats": 7,
+      "blocks": [
+        {
+          "type": "link",
+          "text": "▸ Voir le détail"
+        },
+        {
+          "type": "note",
+          "text": "Sur 1 semaine, un petit écart se voit peu : c'est le cumul qui compte."
+        }
+      ]
+    }
+  ],
+  "tease": "Un dernier détail…",
+  "brand": {
+    "logo": "assets/img/logo.png"
+  },
+  "music": {
+    "file": "assets/music/bed.mp3",
+    "bpm": 84,
+    "first_beat": 0.0,
+    "media_start": 0.0,
+    "volume": 0.96
+  },
+  "finale": {
+    "title": [
+      "Essaie",
+      "7 jours gratuits."
+    ],
+    "cta": "Lien en bio",
+    "url": "nutridash.fr",
+    "duration": 3.6
+  },
+  "loop": true,
+  "decor": "neutre",
+  "sfx": {
+    "cta": "switch",
+    "ambiance": null
+  }
+}

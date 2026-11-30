@@ -1,0 +1,200 @@
+{
+  "theme": "sombre",
+  "mode": "ecrans",
+  "palette": {
+    "bg": "#1B4332",
+    "bg2": "#0B1A14",
+    "ink": "#F7F8F3",
+    "ink2": "#B9CFC2",
+    "accent": "#E07A5F",
+    "accent_dark": "#B9553A",
+    "on_accent": "#10201A"
+  },
+  "look": {
+    "glow": "45,106,79",
+    "glow_light": "216,243,220",
+    "field": "45,106,79"
+  },
+  "tones": [
+    [
+      "#2D6A4F",
+      "#1B4332"
+    ],
+    [
+      "#E07A5F",
+      "#B9553A"
+    ],
+    [
+      "#2D6A4F",
+      "#1B4332"
+    ]
+  ],
+  "app": {
+    "primary": "#2D6A4F",
+    "soft": "#D8F3DC",
+    "on_soft": "#1B4332",
+    "second": "#E07A5F",
+    "nav": [
+      "Accueil",
+      "Suivi",
+      "IA",
+      "Profil"
+    ],
+    "time": "20:15"
+  },
+  "brand": {
+    "logo": "assets/img/logo.png"
+  },
+  "loop": true,
+  "decor": "neutre",
+  "sfx": {
+    "cta": "ping",
+    "ambiance": null
+  },
+  "hook": {
+    "line1": "3 % ou 0 % ?",
+    "big": "",
+    "chip": "",
+    "beats": 4
+  },
+  "steps": [
+    {
+      "title": "Saisie Journalière",
+      "back": false,
+      "nav_active": 0,
+      "label": "Décris ton repas",
+      "callout": "Une phrase",
+      "beats": 6,
+      "blocks": [
+        {
+          "type": "text",
+          "label": "DÉCRIRE MON REPAS",
+          "text": "fromage blanc 3 % 100 g, fromage blanc 0 % 100 g"
+        },
+        {
+          "type": "button",
+          "text": "Estimer avec l'IA",
+          "press": true
+        }
+      ]
+    },
+    {
+      "title": "Saisie Journalière",
+      "back": false,
+      "nav_active": 0,
+      "label": "Aliment par aliment",
+      "callout": "L'IA détaille",
+      "beats": 6,
+      "blocks": [
+        {
+          "type": "kv",
+          "label": "RÉCAPITULATIF DE VOTRE SAISIE",
+          "rows": [
+            [
+              "fromage blanc 3 %  ·  100 g",
+              "70 kcal"
+            ],
+            [
+              "fromage blanc 0 %  ·  100 g",
+              "48 kcal"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Saisie Journalière",
+      "back": false,
+      "nav_active": 0,
+      "label": "3 % ≠ 0 %",
+      "callout": "Chacun ses calories",
+      "beats": 6,
+      "blocks": [
+        {
+          "type": "stat",
+          "label": "FROMAGE BLANC 3 %",
+          "value": "70 kcal",
+          "text": "pour 100 g · estimation"
+        },
+        {
+          "type": "stat",
+          "label": "FROMAGE BLANC 0 %",
+          "value": "48 kcal",
+          "text": "pour 100 g · estimation"
+        }
+      ]
+    },
+    {
+      "title": "Saisie Journalière",
+      "back": false,
+      "nav_active": 0,
+      "label": "Tu vérifies",
+      "callout": "Ajuste si besoin",
+      "beats": 6,
+      "blocks": [
+        {
+          "type": "text",
+          "label": "ESTIMATION IA",
+          "text": "Estimation terminée (confiance bonne). Vérifiez et ajustez si besoin."
+        },
+        {
+          "type": "field",
+          "label": "CALORIES (KCAL)",
+          "text": "118"
+        },
+        {
+          "type": "field",
+          "label": "PROTÉINES (G)",
+          "text": "16"
+        }
+      ]
+    },
+    {
+      "title": "Saisie Journalière",
+      "back": false,
+      "nav_active": 0,
+      "label": "Tu ajoutes",
+      "callout": "Un geste",
+      "beats": 8,
+      "blocks": [
+        {
+          "type": "kv",
+          "label": "TOTAL",
+          "rows": [
+            [
+              "Calories",
+              "118 kcal"
+            ],
+            [
+              "Protéines",
+              "16 g"
+            ]
+          ]
+        },
+        {
+          "type": "button",
+          "text": "Ajouter le repas",
+          "press": true
+        }
+      ]
+    }
+  ],
+  "rupture_index": 2,
+  "tease": "le détail qui change tout",
+  "music": {
+    "file": "assets/music/bed.mp3",
+    "bpm": 112,
+    "first_beat": 0.0,
+    "media_start": 0.0,
+    "volume": 0.9
+  },
+  "finale": {
+    "title": [
+      "3 % ou 0 % :",
+      "le détail compte."
+    ],
+    "cta": "Essaie 7 jours gratuits",
+    "url": "nutridash.fr",
+    "duration": 3.6
+  }
+}

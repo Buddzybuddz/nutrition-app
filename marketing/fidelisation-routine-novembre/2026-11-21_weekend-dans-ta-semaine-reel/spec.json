@@ -1,0 +1,21 @@
+{
+  "cards": [
+    { "text": "SAMEDI.", "bg": "#2D6A4F", "color": "#F7F8F3", "size": 205, "beats": 2, "drop": true, "riser": false, "ticks": 1 },
+    { "text": "DIMANCHE.", "bg": "#E07A5F", "color": "#10201A", "size": 152, "beats": 2, "hit": true, "ticks": 1 },
+    { "text": "ILS\nCOMPTENT", "bg": "#000000", "color": "#F7F8F3", "size": 168, "beats": 3, "hit": true, "ticks": 1 },
+    { "text": "COMME LES\nAUTRES JOURS.", "bg": "#2D6A4F", "color": "#F7F8F3", "size": 106, "beats": 4, "hit": true },
+    { "text": "", "bg": "#000000", "beats": 2, "drop": true },
+    { "text": "7\nJOURS.", "bg": "#E07A5F", "color": "#10201A", "size": 250, "beats": 3, "hit": true },
+    { "text": "UN SEUL\nSCORE.", "bg": "#2D6A4F", "color": "#F7F8F3", "size": 200, "beats": 4, "hit": true },
+    { "text": "ET TA\nSEMAINE ?", "bg": "#000000", "color": "#F7F8F3", "size": 160, "beats": 3, "riser": true },
+    { "kind": "shot", "src": "assets/img/regularite.png", "width": 940, "caption": "Touche un jour pour voir le détail.", "size": 54, "bg": "#10201A", "beats": 8, "drop": true },
+    { "kind": "titlecard", "title": "Ta régularité\nse lit sur 7 jours.", "size": 78, "ls": 0, "bg": "#10201A", "beats": 5 }
+  ],
+  "palette": { "bg": "#10201A", "bg2": "#10201A", "ink": "#F7F8F3", "ink2": "#D8F3DC", "accent": "#E07A5F", "accent_dark": "#2D6A4F", "on_accent": "#F7F8F3" },
+  "brand": { "logo": "assets/img/logo.png" },
+  "music": { "file": "assets/music/bed.mp3", "bpm": 104, "first_beat": 0.0, "media_start": 0.0, "volume": 0.8 },
+  "finale": { "title": ["", ""], "cta": "", "url": "nutridash.fr", "duration": 3.0 },
+  "loop": true,
+  "decor": "neutre",
+  "sfx": { "cta": "ping", "ambiance": null }
+}

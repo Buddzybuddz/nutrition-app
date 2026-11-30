@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-24T10:27:44.414Z",
+        "reason": "Inter fait partie de la charte NutriDash (DM Sans en titres, Inter en texte, profil-reel.md et Design-V2) : police de marque imposée, pas un choix par défaut"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "marketing/education-coulisses-novembre/2026-11-25_du-declic-a-nutridash-reel/composition/index.html"
+        ],
+        "createdAt": "2026-11-24T10:27:44.440Z",
+        "reason": "Halo du style bande-annonce cinéma (carte finale), style choisi et validé dans le tableau Phase 2 allégée du 24/11/2026 ; rendu vérifié sur les images de contrôle"
+      }
+    ]
+  }
+}

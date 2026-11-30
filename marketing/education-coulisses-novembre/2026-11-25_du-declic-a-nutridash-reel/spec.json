@@ -1,0 +1,130 @@
+{
+  "cards": [
+    {
+      "text": "DEUX\nÉTÉS.",
+      "bg": "#000000",
+      "color": "#F7F8F3",
+      "size": 230,
+      "beats": 4,
+      "drop": true,
+      "riser": false,
+      "ticks": 1
+    },
+    {
+      "text": "+10 KG",
+      "bg": "#E07A5F",
+      "color": "#10201A",
+      "size": 260,
+      "beats": 3,
+      "hit": true
+    },
+    {
+      "text": "LÀ, J'AI\nDIT STOP.",
+      "bg": "#2D6A4F",
+      "color": "#F7F8F3",
+      "size": 150,
+      "beats": 5,
+      "hit": true
+    },
+    {
+      "text": "",
+      "bg": "#000000",
+      "beats": 2,
+      "drop": true
+    },
+    {
+      "kind": "shot",
+      "src": "assets/img/excel.png",
+      "width": 900,
+      "caption": "Un fichier Excel.",
+      "size": 64,
+      "bg": "#10201A",
+      "beats": 8,
+      "hit": true
+    },
+    {
+      "text": "LES FORMULES.\nCHAQUE REPAS\nPESÉ.",
+      "bg": "#E07A5F",
+      "color": "#10201A",
+      "size": 118,
+      "beats": 5,
+      "hit": true
+    },
+    {
+      "text": "ET SI UNE\nPHRASE\nSUFFISAIT ?",
+      "bg": "#000000",
+      "color": "#F7F8F3",
+      "size": 118,
+      "beats": 2,
+      "riser": true
+    },
+    {
+      "kind": "shot",
+      "src": "assets/img/phrase.png",
+      "width": 900,
+      "caption": "1 phrase.",
+      "size": 72,
+      "bg": "#10201A",
+      "beats": 2,
+      "drop": true,
+      "cap_at": 0.2
+    },
+    {
+      "kind": "shot",
+      "src": "assets/img/recap.png",
+      "width": 820,
+      "caption": "Calories et protéines, aliment par aliment.",
+      "size": 46,
+      "bg": "#10201A",
+      "beats": 3,
+      "hit": true,
+      "cap_at": 0.3
+    },
+    {
+      "kind": "titlecard",
+      "title": "NUTRIDASH",
+      "size": 84,
+      "ls": 10,
+      "bg": "#10201A",
+      "beats": 3
+    },
+    {
+      "kind": "cta",
+      "beats": 3
+    }
+  ],
+  "palette": {
+    "bg": "#10201A",
+    "bg2": "#10201A",
+    "ink": "#F7F8F3",
+    "ink2": "#D8F3DC",
+    "accent": "#E07A5F",
+    "accent_dark": "#2D6A4F",
+    "on_accent": "#F7F8F3"
+  },
+  "brand": {
+    "logo": "assets/img/logo.png"
+  },
+  "music": {
+    "file": "assets/music/bed.mp3",
+    "bpm": 100,
+    "first_beat": 0.0,
+    "media_start": 0.0,
+    "volume": 0.8
+  },
+  "finale": {
+    "title": [
+      "",
+      ""
+    ],
+    "cta": "Essaie 7 jours gratuits",
+    "url": "nutridash.fr",
+    "duration": 3.0
+  },
+  "loop": true,
+  "decor": "neutre",
+  "sfx": {
+    "cta": "ping",
+    "ambiance": null
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "theme": "sombre",
+  "mode": "ecrans",
+  "palette": { "bg": "#1B4332", "bg2": "#0B1A14", "ink": "#F7F8F3", "ink2": "#B9CFC2", "accent": "#E07A5F", "accent_dark": "#B9553A", "on_accent": "#10201A" },
+  "look": { "glow": "45,106,79", "glow_light": "216,243,220", "field": "45,106,79" },
+  "tones": [["#2D6A4F", "#1B4332"], ["#E07A5F", "#B9553A"], ["#2D6A4F", "#1B4332"]],
+  "hook": { "line1": "Lundi.", "big": "Même routine.", "chip": "", "beats": 4 },
+  "app": { "primary": "#2D6A4F", "soft": "#D8F3DC", "on_soft": "#1B4332", "second": "#E07A5F", "nav": ["Accueil", "Suivi", "IA", "Profil"], "time": "8:15" },
+  "rupture_index": 2,
+  "steps": [
+    { "title": "Tableau de bord", "back": false, "nav_active": 0, "label": "Ouvre", "callout": "Ton tableau de bord", "beats": 9,
+      "blocks": [
+        { "type": "ring", "label": "AUJOURD'HUI", "value": 896, "total": 2076, "unit": "kcal restantes", "mode": "remaining", "text": "1180 / 2076 kcal" },
+        { "type": "kv", "label": "ÉTAPES DU JOUR", "rows": [["Pesée", "✓"], ["Petit-déj.", "✓"], ["Déjeuner", "à faire"], ["Dîner", "à faire"]] }
+      ] },
+    { "title": "Saisie Journalière", "back": false, "nav_active": 0, "label": "Ajoute", "callout": "Un repas, un geste", "beats": 9,
+      "blocks": [
+        { "type": "text", "label": "DÉCRIRE MON REPAS", "text": "Déjeuner : 150 g de riz, 100 g de poulet, légumes vapeur" },
+        { "type": "button", "text": "Ajouter le repas", "press": true }
+      ] },
+    { "title": "Tableau de bord", "back": false, "nav_active": 0, "label": "Regarde", "callout": "Ce qu'il te reste", "beats": 10,
+      "blocks": [
+        { "type": "ring", "label": "AUJOURD'HUI", "value": 276, "total": 2076, "unit": "kcal restantes", "mode": "remaining", "text": "1800 / 2076 kcal" },
+        { "type": "kv", "label": "ÉTAPES DU JOUR", "rows": [["Pesée", "✓"], ["Petit-déj.", "✓"], ["Déjeuner", "✓"], ["Dîner", "à faire"]] }
+      ] }
+  ],
+  "tease": "le dernier geste",
+  "brand": { "logo": "assets/img/logo.png" },
+  "music": { "file": "assets/music/bed.mp3", "bpm": 108, "first_beat": 0.0, "media_start": 0.0, "volume": 0.9 },
+  "finale": { "title": ["Nouvelle semaine,", "même routine."], "cta": "Enregistre pour lundi", "url": "nutridash.fr", "duration": 4.45 },
+  "loop": true,
+  "decor": "neutre",
+  "sfx": { "cta": "ping", "ambiance": null }
+}
