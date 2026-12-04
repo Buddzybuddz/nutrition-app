@@ -203,7 +203,7 @@ routerAdd("POST", "/api/ai/estimate", (e) => {
         if (!words.length) return e.json(400, { error: "Précisez l'activité pratiquée (ex. : 45 min de vélo)." });
     }
 
-    var MEAL_RULES_VERSION = "v12"; /* à incrémenter quand les règles de décomposition changent */
+    var MEAL_RULES_VERSION = "v16"; /* à incrémenter quand les règles de décomposition changent */
     var cacheKey = type === "meal"
         ? "meal:" + MEAL_RULES_VERSION + ":" + (restaurant ? "resto:" : "") + norm(text)
         : "activity:w" + (Math.round(weight / 5) * 5) + ":" + norm(text);
@@ -295,17 +295,29 @@ routerAdd("POST", "/api/ai/estimate", (e) => {
             var restoPrompt =
                 "Tu es un assistant de nutrition. L'utilisateur colle l'intitulé d'un plat de restaurant (ligne de carte, " +
                 "souvent avec un prix, sans quantités). Décompose-le en composants (viande ou poisson, féculent, légumes, " +
-                "fromage, sauces, assaisonnement, pain, etc.) et estime pour chacun le poids d'une portion standard servie en " +
-                "restaurant pour UNE personne (ex. tartare de bœuf 160 g, frites 200 g, salade verte 50 g). " +
-                "Pour chaque composant : quantity_text = « portion restaurant », quantity_status = « measurable », " +
-                "amount = poids en grammes (ml pour un liquide, unit = « ml »), is_spirit = false. " +
+                "fromage, sauces, assaisonnement, pain, etc.) et estime pour chacun le poids d'une portion servie en " +
+                "restaurant pour UNE personne. " +
+                "PORTIONS DE RESTAURANT (cuites, servies) : plat de nouilles, pâtes ou riz en plat principal 250-300 g ; riz ou pâtes en accompagnement 200 g ; " +
+                "frites 200 g ; viande ou poisson 150-180 g (poulet 130-150 g) ; légumes d'accompagnement 150 g ; salade verte 50 g ; pain 50 g ; " +
+                "sauce servie à part ou nappée 40-60 g ; cacahuètes ou noix en garniture 15-20 g. " +
+                "INGRÉDIENTS CACHÉS : un plat sauté, au wok, poêlé ou mijoté contient de la matière grasse de cuisson : ajoute un composant « huile de cuisson » " +
+                "(8-12 g, jamais plus de 12 g), mais JAMAIS pour les frites ou une friture (déjà comptées dans leur fiche) ni pour une salade, un cru ou un plat froid. Une sauce maison sucrée ou grasse (pad thaï, teriyaki, aigre-douce, cacahuète, crème, " +
+                "beurre blanc…) est un composant à part, avec un nom précis (ex. « sauce pad thaï (sucre, sauce de poisson, tamarin) »), 40-60 g. " +
+                "Une sauce citée (barbecue, mayonnaise, ketchup…) reste UN SEUL composant (« sauce barbecue » 30 g) : ne l'éclate JAMAIS en ses ingrédients (miel, beurre, sucre…). "+
+                "Pour ces ajouts que l'intitulé ne cite pas, quantity_text = « ajout restaurant (estimé) ». " +
+                "Pour les composants cités dans l'intitulé : quantity_text = « portion restaurant ». " +
+                "Pour chaque composant : quantity_status = « measurable », amount = poids en grammes (ml pour un liquide, unit = « ml »), is_spirit = false. " +
+                "ORDRE DE GRANDEUR : le total doit rester cohérent avec un vrai plat de restaurant : pad thaï ou nouilles sautées 750-850 kcal, " +
+                "curry avec riz 700-900, ramen 600-800, pizza entière 800-1000, pâtes à la crème ou carbonara 800-1000, steak frites 800-950, " +
+                "burger avec frites 1000-1200, poke bowl 600-750, salade composée 500-700. Ajuste les portions et les ajouts pour t'en approcher, sans jamais retirer un composant cité. " +
                 "Quand l'intitulé propose un vrai choix entre deux options (« A ou B », « A / B »), retiens UNIQUEMENT le premier cité. " +
                 "En revanche, pour « et », une virgule ou une simple liste (« A, B et C »), garde TOUS les éléments cités : " +
                 "n'en omets aucun, chacun devient un composant. " +
-                "Ignore le prix et le nom de la carte. Compte les matières grasses d'assaisonnement et de cuisson " +
-                "(huile, beurre, vinaigrette) comme composants si le plat en contient de façon notable. " +
+                "Ignore le prix et le nom de la carte. " +
                 "Donne à chaque composant un nom générique en français : minuscules, singulier, sans marque, " +
                 "avec l'état de cuisson si utile (ex. « frites », « bœuf cru haché »). " +
+                "FIDÉLITÉ AUX INGRÉDIENTS CITÉS : « pâtes de riz », « nouilles de riz », « vermicelles de riz » = « nouilles de riz cuites » (JAMAIS « riz blanc cuit ») ; " +
+                "« cacahuètes » = « cacahuète grillée » (JAMAIS pistache, noix ou amande) ; « pousses de soja » = « pousses de soja cuites ». " +
                 "Réutilise EXACTEMENT un nom de la liste des aliments connus UNIQUEMENT si c'est le même aliment avec la même préparation. " +
                 "Ne remplace JAMAIS un aliment par un voisin : « pommes noisette », « pommes dauphine », « frites », « purée » " +
                 "ne sont pas « pomme de terre bouillie » (garde le nom précis de l'aliment cité). " +
@@ -403,6 +415,23 @@ routerAdd("POST", "/api/ai/estimate", (e) => {
             );
             if (!plan.valid || !plan.items || !plan.items.length) {
                 return e.json(422, { error: "Je n'ai pas reconnu de repas dans ce texte." });
+            }
+
+            /* Plat de restaurant : garde-fous appliqués après l'IA (faux amis, matière grasse de cuisson oubliée) */
+            if (restaurant) {
+                var tnr = norm(text);
+                var hasRiceNoodles = /\b(pates|nouilles|vermicelles?) de riz\b/.test(tnr) && !/\briz (blanc|basmati|cuit|thai|parfume|jasmin)\b/.test(tnr);
+                plan.items.forEach(function (it) {
+                    var n0 = norm(it.name);
+                    if (hasRiceNoodles && /^riz( blanc| basmati)?( cuit)?$/.test(n0)) it.name = "nouilles de riz cuites";
+                    if (/cacahuet/.test(tnr) && !/pistach/.test(tnr) && /pistach/.test(n0)) it.name = "cacahuète grillée";
+                });
+                var wokRe = /\b(saute|sautes|sautee|sautees|wok|pad thai|poele|poelee|poelees|teppanyaki|mijote|mijotee)\b/;
+                var hasFat = plan.items.some(function (it) { return /\b(huile|beurre|graisse|friture|margarine)\b/.test(norm(it.name)); });
+                if (wokRe.test(tnr) && !hasFat) {
+                    plan.items.push({ name: "huile de cuisson", quantity_text: "ajout restaurant (estimé)", quantity_status: "measurable",
+                        is_spirit: false, amount: 10, unit: "g", given_kcal: -1, given_protein_g: -1, given_basis: "item" });
+                }
             }
 
             /* Chaque aliment doit avoir une quantité mesurable : sinon refus (crédit remboursé) */
@@ -634,6 +663,11 @@ routerAdd("POST", "/api/ai/estimate", (e) => {
                 items: recap,
                 confidence: CONF.indexOf(plan.confidence) >= 0 ? plan.confidence : "low",
             };
+            /* Restaurant : on sous-estime presque toujours (huiles, sauces, portions) => fourchette biaisée vers le haut, confiance plafonnée */
+            if (restaurant) {
+                result.kcal_range = [Math.round(result.calories * 0.9 / 10) * 10, Math.round(result.calories * 1.1 / 10) * 10];
+                if (result.confidence === "high") result.confidence = "medium";
+            }
         }
     } catch (err) {
         bump(auth.id, day, type, -1); /* le service IA a échoué : pas de crédit consommé */

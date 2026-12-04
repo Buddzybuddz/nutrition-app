@@ -197,8 +197,9 @@
             li.appendChild(item); li.appendChild(nut);
             list.appendChild(li);
         });
+        var range = Array.isArray(r.kcal_range) && r.kcal_range.length === 2 ? ' (fourchette probable ' + r.kcal_range[0] + '–' + r.kcal_range[1] + ' kcal)' : '';
         document.getElementById('meal-ai-recap-total').textContent =
-            'Total : ' + r.calories + ' kcal · ' + r.protein_g + ' g de protéines';
+            'Total : ' + r.calories + ' kcal · ' + r.protein_g + ' g de protéines' + range;
         box.hidden = false;
     }
 
@@ -227,7 +228,8 @@
         });
         aiFilled = { cals: String(r.calories), prot: String(r.protein_g) };
         renderRecap(r);
-        return 'Estimation terminée (confiance ' + (CONF[r.confidence] || 'faible') + '). Vérifiez et ajustez si besoin.';
+        var rg = Array.isArray(r.kcal_range) && r.kcal_range.length === 2 ? ', fourchette probable ' + r.kcal_range[0] + '–' + r.kcal_range[1] + ' kcal' : '';
+        return 'Estimation terminée (confiance ' + (CONF[r.confidence] || 'faible') + rg + '). Vérifiez et ajustez si besoin.';
     }
     /* Un repas favori remplit le formulaire : l'utilisateur ajuste puis valide (aucun appel IA) */
     window.fillMealFromFavorite = function (fav) {
