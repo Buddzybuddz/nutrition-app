@@ -126,7 +126,12 @@
         var timer = setInterval(function () {
             if (i < steps.length - 1) { i++; show(); } else clearInterval(timer);
         }, 2000);
-        return function () { clearInterval(timer); };
+        /* Au-delà de ~14 s, le serveur réessaie probablement : on le dit plutôt que de laisser un compteur muet */
+        var slow = setTimeout(function () {
+            clearInterval(timer);
+            steps = ['Le service est très sollicité, je réessaie…']; i = 0; show();
+        }, 14000);
+        return function () { clearInterval(timer); clearTimeout(slow); };
     }
 
     async function estimate(type, textEl, btn, statusEl, apply) {

@@ -314,43 +314,58 @@ function pruneOldDays(userId) {
 
 /* ── Appel Gemini (conversation) ───────────────────────────── */
 
-/* contents : [{ role: "user" | "model", text }] ; renvoie le texte de la réponse ou lève { code, msg } */
+/* contents : [{ role: "user" | "model", text }] ; renvoie le texte de la réponse ou lève { code, msg }
+   Plusieurs essais avant l'erreur : 2 sur le modèle principal, puis 2 sur le modèle de secours. */
 function callGemini(system, contents) {
     var key = $os.getenv("GEMINI_API_KEY");
     var model = $os.getenv("GEMINI_CHAT_MODEL") || $os.getenv("GEMINI_MODEL") || "gemini-3.5-flash-lite";
+    var fallback = $os.getenv("GEMINI_MODEL_FALLBACK") || "gemini-3.5-flash";
     if (!key) throw { code: 503, msg: "L'assistant IA n'est pas configuré." };
 
-    var res;
-    try {
-        res = $http.send({
-            method: "POST",
-            url: "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
-            headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-            body: JSON.stringify({
-                systemInstruction: { parts: [{ text: system }] },
-                contents: contents.map(function (c) { return { role: c.role, parts: [{ text: c.text }] }; }),
-                generationConfig: { temperature: 0.6, maxOutputTokens: 1500 },
-            }),
-            timeout: 40,
-        });
-    } catch (err) {
-        throw { code: 502, msg: "Assistant indisponible, réessayez." };
+    var models = [model, model, fallback, fallback];
+    var startedAt = Date.now();
+    var failure = { code: 502, msg: "Assistant indisponible, réessayez." };
+    for (var attempt = 0; attempt < models.length; attempt++) {
+        if (attempt > 0) {
+            if (Date.now() - startedAt > 60000) break;
+            sleep(attempt * 1500);
+        }
+        var res;
+        try {
+            res = $http.send({
+                method: "POST",
+                url: "https://generativelanguage.googleapis.com/v1beta/models/" + models[attempt] + ":generateContent",
+                headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+                body: JSON.stringify({
+                    systemInstruction: { parts: [{ text: system }] },
+                    contents: contents.map(function (c) { return { role: c.role, parts: [{ text: c.text }] }; }),
+                    generationConfig: { temperature: 0.6, maxOutputTokens: 1500 },
+                }),
+                timeout: 25,
+            });
+        } catch (err) {
+            console.log("[ai-chat] essai " + (attempt + 1) + " (" + models[attempt] + ") : " + String(err).slice(0, 120));
+            continue;
+        }
+        if (res.statusCode >= 400) {
+            console.log("[ai-chat] essai " + (attempt + 1) + " (" + models[attempt] + ") HTTP " + res.statusCode + " " + String(res.raw).slice(0, 200));
+            if (res.statusCode === 401 || res.statusCode === 403) break;
+            if (res.statusCode === 429) failure = { code: 503, msg: "Quota IA atteint, réessayez plus tard." };
+            continue;
+        }
+        try {
+            var parsed = JSON.parse(res.raw);
+            var parts = parsed.candidates[0].content.parts || [];
+            var text = parts.filter(function (p) { return !p.thought && typeof p.text === "string"; })
+                .map(function (p) { return p.text; }).join("").trim();
+            if (!text) throw new Error("vide");
+            return text;
+        } catch (err) {
+            console.log("[ai-chat] essai " + (attempt + 1) + " (" + models[attempt] + ") : réponse illisible");
+            failure = { code: 502, msg: "Réponse illisible, réessayez." };
+        }
     }
-    if (res.statusCode === 429) throw { code: 503, msg: "Quota IA atteint, réessayez plus tard." };
-    if (res.statusCode >= 400) {
-        console.log("[ai-chat] Gemini HTTP " + res.statusCode + " " + String(res.raw).slice(0, 300));
-        throw { code: 502, msg: "Assistant indisponible, réessayez." };
-    }
-    try {
-        var parsed = JSON.parse(res.raw);
-        var parts = parsed.candidates[0].content.parts || [];
-        var text = parts.filter(function (p) { return !p.thought && typeof p.text === "string"; })
-            .map(function (p) { return p.text; }).join("").trim();
-        if (!text) throw new Error("vide");
-        return text;
-    } catch (err) {
-        throw { code: 502, msg: "Réponse illisible, réessayez." };
-    }
+    throw failure;
 }
 
 module.exports = {

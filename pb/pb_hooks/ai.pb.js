@@ -26,6 +26,7 @@ routerAdd("POST", "/api/ai/estimate", (e) => {
     var MODEL    = PROVIDER === "mistral"
         ? ($os.getenv("MISTRAL_MODEL") || "mistral-small-latest")
         : ($os.getenv("GEMINI_MODEL") || "gemini-3.5-flash-lite");
+    var FALLBACK_MODEL = $os.getenv("GEMINI_MODEL_FALLBACK") || "gemini-3.5-flash"; /* capacité distincte du modèle principal */
     var LIMITS = {
         meal:     parseInt($os.getenv("AI_LIMIT_MEAL") || "10", 10),
         activity: parseInt($os.getenv("AI_LIMIT_ACTIVITY") || "5", 10),
@@ -137,21 +138,21 @@ routerAdd("POST", "/api/ai/estimate", (e) => {
 
     /* Appel IA : renvoie l'objet JSON conforme au schéma, ou lève { code, msg } */
     function callAI(system, userText, schema, schemaName) {
-        var req;
-        if (PROVIDER === "mistral") {
-            req = {
-                url: "https://api.mistral.ai/v1/chat/completions",
-                headers: { "Content-Type": "application/json", "Authorization": "Bearer " + API_KEY },
-                body: {
-                    model: MODEL,
-                    temperature: 0,
-                    messages: [{ role: "system", content: system }, { role: "user", content: userText }],
-                    response_format: { type: "json_schema", json_schema: { name: schemaName, schema: schema, strict: true } },
-                },
-            };
-        } else {
-            req = {
-                url: "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent",
+        function buildReq(model) {
+            if (PROVIDER === "mistral") {
+                return {
+                    url: "https://api.mistral.ai/v1/chat/completions",
+                    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + API_KEY },
+                    body: {
+                        model: model,
+                        temperature: 0,
+                        messages: [{ role: "system", content: system }, { role: "user", content: userText }],
+                        response_format: { type: "json_schema", json_schema: { name: schemaName, schema: schema, strict: true } },
+                    },
+                };
+            }
+            return {
+                url: "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
                 headers: { "Content-Type": "application/json", "x-goog-api-key": API_KEY },
                 body: {
                     systemInstruction: { parts: [{ text: system }] },
@@ -161,25 +162,41 @@ routerAdd("POST", "/api/ai/estimate", (e) => {
             };
         }
 
-        var res;
-        try {
-            res = $http.send({ method: "POST", url: req.url, headers: req.headers, body: JSON.stringify(req.body), timeout: 25 });
-        } catch (err) {
-            throw { code: 502, msg: "Service d'estimation indisponible." };
+        /* Plusieurs essais avant d'afficher une erreur : 2 sur le modèle principal, puis 2 sur le modèle de secours
+           (Gemini est souvent saturé par intermittence). Attente croissante entre les essais, durée totale bornée. */
+        var models = PROVIDER === "mistral" ? [MODEL, MODEL, MODEL] : [MODEL, MODEL, FALLBACK_MODEL, FALLBACK_MODEL];
+        var startedAt = Date.now();
+        var failure = { code: 502, msg: "Service d'estimation indisponible." };
+        for (var attempt = 0; attempt < models.length; attempt++) {
+            if (attempt > 0) {
+                if (Date.now() - startedAt > 45000) break;
+                sleep(attempt * 1500);
+            }
+            var req = buildReq(models[attempt]);
+            var res;
+            try {
+                res = $http.send({ method: "POST", url: req.url, headers: req.headers, body: JSON.stringify(req.body), timeout: 12 });
+            } catch (err) {
+                console.log("[ai] essai " + (attempt + 1) + " (" + models[attempt] + ") : " + String(err).slice(0, 120));
+                continue;
+            }
+            if (res.statusCode >= 400) {
+                console.log("[ai] essai " + (attempt + 1) + " (" + models[attempt] + ") HTTP " + res.statusCode + " " + String(res.raw).slice(0, 200));
+                if (res.statusCode === 401 || res.statusCode === 403) break; /* clé invalide : inutile de réessayer */
+                if (res.statusCode === 429) failure = { code: 503, msg: "Quota IA atteint, réessayez plus tard." };
+                continue;
+            }
+            try {
+                var parsed = JSON.parse(res.raw);
+                return JSON.parse(PROVIDER === "mistral"
+                    ? parsed.choices[0].message.content
+                    : parsed.candidates[0].content.parts[0].text);
+            } catch (err) {
+                console.log("[ai] essai " + (attempt + 1) + " (" + models[attempt] + ") : réponse illisible");
+                failure = { code: 502, msg: "Réponse IA illisible, réessayez." };
+            }
         }
-        if (res.statusCode === 429) throw { code: 503, msg: "Quota IA atteint, réessayez plus tard." };
-        if (res.statusCode >= 400) {
-            console.log("[ai] " + PROVIDER + " HTTP " + res.statusCode + " " + String(res.raw).slice(0, 300));
-            throw { code: 502, msg: "Service d'estimation indisponible." };
-        }
-        try {
-            var parsed = JSON.parse(res.raw);
-            return JSON.parse(PROVIDER === "mistral"
-                ? parsed.choices[0].message.content
-                : parsed.candidates[0].content.parts[0].text);
-        } catch (err) {
-            throw { code: 502, msg: "Réponse IA illisible, réessayez." };
-        }
+        throw failure;
     }
 
     /* ── Niveau 1 : cache sur le texte normalisé ──────────── */
